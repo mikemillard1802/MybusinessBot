@@ -1,0 +1,134 @@
+{
+  "framework_version": "PEST_BOT_GENERIC_FRAMEWORK 1.0",
+  "created_by": "eXOh",
+  "created_date": "2026-12-12",
+  "intent": "Starter kit for coding agent/LLM to generate bot swarm app configuration",
+  "business_types": [
+    {
+      "name": "landscaping",
+      "description": "Lawn mowing, trimming, fertilizing, seasonal cleanup services",
+      "services": [
+        {"name": "Lawn mowing", "price_range": "$50--$100", "category": "one-time"},
+        {"name": "Fertilization", "price_range": "$200--$400", "category": "one-time"},
+        {"name": "Seasonal cleanup", "price_range": "$300--$500", "category": "one-time"}
+      ],
+      "approval_gates": {
+        "quotes": true,
+        "appointments": true,
+        "invoices": false,
+        "payment_reminders": true
+      }
+    },
+    {
+      "name": "home_cleaning",
+      "description": "Regular cleaning, deep cleaning, move-in/out cleaning, window cleaning",
+      "services": [
+        {"name": "Regular clean", "price_range": "$120--$180", "category": "one-time"},
+        {"name": "Deep clean", "price_range": "$250--$350", "category": "one-time"},
+        {"name": "Move-in/out clean", "price_range": "$200--$300", "category": "one-time"},
+        {"name": "Window clean", "price_range": "$200 per window", "category": "one-time"}
+      ],
+      "approval_gates": {
+        "quotes": true,
+        "appointments": true,
+        "invoices": false,
+        "payment_reminders": true
+      }
+    }
+  ],
+  "core_bot_config": {
+    "bot_1_director": {
+      "role": "Orchestrator",
+      "functions": ["intake_and_onboarding", "swarm_assembly", "governance", "weekly_metrics_reporting"],
+      "approval_authority": "all_actions_require_owner_signoff",
+      "cross_talk": "all_coordination_through_owner"
+    },
+    "bot_2_customer_engagement": {
+      "role": "Customer Facing",
+      "functions": ["quote_drafting", "message_answering", "marketing_followup", "faq_replies", "customer_data_storage"],
+      "service_customization": "service_offerings_and_pricing",
+      "marketing_tone": "business_owners_preferred_style"
+    },
+    "bot_3_operations": {
+      "role": "Operations",
+      "functions": ["appointment_scheduling", "invoice_sending", "payment_chasing", "document_filing", "email_triage"],
+      "invoice_template": "create_once_then_autopilot",
+      "calendar_system": "google_calendar_or_outlook",
+      "payment_terms": "due_in_15_days"
+    }
+  },
+  "approval_gates_universal": {
+    "quotes": "almost_always_yes_for_new_businesses",
+    "appointments": "almost_always_yes_for_scheduling",
+    "invoices": "reviewed_once_then_autopilot",
+    "payment_reminders": "autopilot_with_specified_cadence"
+  },
+  "universal_setup_steps": [
+    {
+      "step": "connect_calendar",
+      "description": "Grant Operations Bot access to Google Calendar or Outlook; define available hours and appointment duration defaults",
+      "time_estimate": "30_minutes"
+    },
+    {
+      "step": "create_invoice_template",
+      "description": "Create invoice with logo, business name, contact info, service description, amount due, payment terms; review once, then grant autopilot access",
+      "time_estimate": "30_minutes"
+    },
+    {
+      "step": "define_service_offerings",
+      "description": "List core services with price ranges; bot stores ranges for quote drafting; owner always reviews before sending",
+      "time_estimate": "15_minutes"
+    },
+    {
+      "step": "define_approval_gates",
+      "description": "Decide which actions need sign-off: quotes? appointments? invoices? payment reminders? Bot operates strictly within these gates.",
+      "time_estimate": "10_minutes"
+    },
+    {
+      "step": "seasonal_service_calendar",
+      "description": "List business's peak/off-peak periods; bot builds follow-up marketing from this list; opt-out of any category at any time",
+      "time_estimate": "10_minutes"
+    }
+  ],
+  "llm_prompt_examples": {
+    "generate_quote": "You are the Customer Engagement Bot for a [business_type] business. Draft a quote for [service_name] at [price_range] for [customer_name]. Include: business name, service description, amount due, payment terms, your contact info. Draft for owner sign-off. Keep tone: [marketing_tone]. Return as markdown.",
+    "generate_invoice": "You are the Operations Bot for a [business_type] business. Generate an invoice for [customer_name] for [service_name] at [price]. Use the stored invoice template. Include: business logo, contact info, service description, amount due, payment terms (due in 15 days), payment info (Venmo: @expodite.ai). Return as PDF-ready markdown.",
+    "weekly_metrics": "You are eXOh, the Personal Productivity Orchestrator. Generate a weekly metrics paragraph for a [business_type] business. Cover: quotes drafted/sent, appointments scheduled, invoices sent, total invoiced gross, fees deducted (Venmo 1.9% + $0.10 per transaction), net transferred to bank, any discrepancies, notes on swarm performance. Keep to 3-5 sentences. Professional but conversational tone.",
+    "customer_followup": "You are the Customer Engagement Bot for a [business_type] business. Write a follow-up email to a customer who just received service. Thank them, ask for feedback, remind about future needs, include a soft upsell for next service. Keep concise, friendly tone. Include P.S. about $1.00 starter swarm loss leader offer if appropriate."
+  },
+  "payment_integration_framework": {
+    "venmo": {
+      "loss_leader_offer": "$1.00 starter bot swarm",
+      "business_profile": "linked_to_personal_venmo_account",
+      "fees": "1.9% + $0.10 per transaction",
+      "weekly_limit": "$25,000 verified",
+      "no_total_limit": true,
+      "transfer_to_bank": "free_1-3_days or instant_1.75%_min_$0.25_max_$25"
+    },
+    "stripe_hybrid": {
+      "purpose": "upsells_recurring_billing",
+      "supported": "full_3_bot_swarm $49-_99_$199 monthly, $20_per_hour_support_sessions, $50_30_minute_audits",
+      "fees": "2.9% + $0.30 per successful transaction",
+      "recurring_billing": "supported for subscription-based swarm services"
+    },
+    "paypal": "alternative_for customers_who_prefer_paypal_or_dont_have_venmo",
+    "terms": "digital_product_non_refundable_after_provisioning, support_window_5_questions_within_48_hours_each_within_7_days_of_purchase, liability_limit_bot_is_tool_customer_responsible_for_usage"
+  },
+  "email_sequence_templates": {
+    "immediate": "Subject: Your $1.00 Starter Bot Swarm is being provisioned\n\nYour starter bot swarm is being provisioned. Expect delivery within 24 hours. You'll receive email #2 within a day with setup instructions.",
+    "day_3": "Subject: How's your starter swarm working?\n\nWe hope your starter swarm is off to a good start! Reply to this email with up to 5 questions about your bot swarm, and we'll answer each within 48 hours.\n\n[Check-in questions embedded]",
+    "day_5_upsell_support": "Subject: Upsell: $20/hour Support & Training Package\n\nNeed help getting more from your bot swarm? Book a 1-hour session at $20/hour. Cover: quote modification, appointment scheduling, invoice troubleshooting, RACI matrix usage, or your specific questions.\n\nBook here: [calendar_link]\n\nNo pressure — just an option if you want to go further.",
+    "day_7_upsell_audit": "Subject: Upsell: 30-Minute Business Optimization Audit ($50)\n\nLove your starter swarm? Take the next step: a 30-minute audit of your business operations, identifying bot swarm opportunities for full 3-bot MVP. Cost: $50. Includes: written report, 3 prioritized swarm recommendations, no obligation to purchase full swarm.\n\nBook here: [calendar_link]\n\nReply 'no thanks' if you're satisfied with the starter swarm alone."
+  },
+  "customer_checklist": {
+    "before_day_1": ["complete_$1.00_payment_via_Venmo", "receive_order_confirmation_email"],
+    "day_1": ["review_setup_guide_section_1_calendar_connection"],
+    "day_2": ["grant_operations_bot_calendar_access_google_calendar_or_outlook", "define_available_hours", "set_appointment_duration_defaults"],
+    "day_3": ["create_review_invoice_template", "include_logo_business_name_contact_info_service_description_amount_due_payment_terms", "review_once_with_eXOh_then_grant_autopilot"],
+    "day_4": ["list_core_services_with_price_ranges_example_residential_one_time_treatment_150-250_follow_up_75-100"],
+    "day_5": ["set_approval_gates_quotes_appointments_invoices_payment_reminders", "bot_operates_strictly_within_these_gates"],
+    "day_6": "schedule_1_hour_quick_start_training_video_call_your_preferred_time",
+    "day_7": "check_in_how_swarm_working_any_discrepancies_upsell_conversation_testimonial_feedback"
+  },
+  "rationale": "This configuration bundle provides a coding agent/LLM with all the structured data, prompt templates, and framework guidance needed to generate a functioning bot swarm app. The bundle adapts the generic PEST_BOT_GENERIC_FRAMEWORK for two business types (landscaping + home cleaning) and provides LLM prompt engineering examples, payment integration docs, email sequences, and a customer checklist. Give this to Claude (or another coding LLM) along with your Ubuntu/nemoClaw environment, and they can generate the actual app code, installer, and dashboard UI."
+}
