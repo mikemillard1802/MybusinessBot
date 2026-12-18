@@ -1,0 +1,34 @@
+name: Test and Build Windows
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Make sure Windows support and packages are present
+        shell: pwsh
+        run: |
+          flutter create --platforms=windows .
+          flutter pub add url_launcher window_manager path_provider
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build windows --release
+      - name: Add run.bat and zip
+        shell: pwsh
+        run: |
+          $d = "build\windows\x64\runner\Release"
+          $exe = (Get-ChildItem $d -Filter *.exe | Select-Object -First 1).Name
+          Set-Content "$d\run.bat" "@echo off`r`ncd /d %~dp0`r`nstart `"`" $exe"
+          Compress-Archive -Path "$d\*" -DestinationPath bizbot_windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bizbot_windows
+          path: bizbot_windows.zip
